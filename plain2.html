@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>سيكدي — SEKDI</title>
+<style>
+html,body{margin:0;background:#F7F1E3;color:#0B1F24}
+</style>
+</head>
+<body>
+<header id="topbar"></header>
+<main id="app" role="main"></main>
+<nav id="tabbar" aria-label="navigation"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<script>
+/* الباندل بيتحمّل بنفس الطريقة اللي اشتغلت على جهاز محمد: وسم سكربت بيتضاف وقت التشغيل
+   مع رقم عشوائي في اللينك، مش وسم ثابت في الـHTML. مفيش أي واجهة تشخيص هنا. */
+(function () {
+  var t0 = new Date().getTime();
+  var s = document.createElement("script");
+  s.src = "assets/dist/all.js?v=193&probe=" + t0;
+  s.onload = function () { try { console.log("bundle ok", new Date().getTime() - t0); } catch (e) {} };
+  s.onerror = function () { try { console.log("bundle failed", new Date().getTime() - t0); } catch (e) {} };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
