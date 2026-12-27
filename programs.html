@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البرامج — سيكدي</title>
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="index.html"><span class="mk">SEKDI</span><span class="nm">سيكدي</span></a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="programs.html">البرامج</a>
+      <a href="login.html">دخول</a>
+      <a class="cta" href="company.html">سجّل شركتك</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>البرامج</h2>
+    <p class="sub">اختار نوع الرحلة أو اكتب الوجهة. كل برنامج من شركة مرخّصة على المنصة.</p>
+
+    <form class="search" id="f" action="programs.html" method="get" style="border:1px solid #E7DFCC;margin-bottom:16px">
+      <div class="f">
+        <label for="q">بحث</label>
+        <input id="q" name="q" type="search" placeholder="وجهة أو اسم برنامج">
+      </div>
+      <div class="f">
+        <label for="type">النوع</label>
+        <select id="type" name="type">
+          <option value="">كل الأنواع</option>
+          <option value="internal">سياحة داخلية</option>
+          <option value="outbound">سياحة خارجية</option>
+          <option value="nile">نايل كروز</option>
+          <option value="cruise">سيكروز</option>
+          <option value="flight">تذاكر طيران</option>
+          <option value="hotel">فنادق</option>
+        </select>
+      </div>
+      <div class="f" style="flex:0 0 auto;align-self:flex-end">
+        <button class="btn gold wide" type="submit">طبّق</button>
+      </div>
+    </form>
+
+    <div id="msg" class="note">البرامج بتتحمّل…</div>
+    <div id="list" class="grid"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap row">
+    <div>سيكدي SEKDI — برامج من شركات سياحة مرخّصة.</div>
+    <div><a href="index.html">الرئيسية</a> · <a href="company.html">سجّل شركتك</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=1" defer></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  var S = window.SEKDI, msg = document.getElementById("msg"), box = document.getElementById("list");
+  if (!S || !box) return;
+
+  function qs(name) {
+    var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+  var q = qs("q"), type = qs("type");
+  if (document.getElementById("q")) document.getElementById("q").value = q;
+  if (document.getElementById("type")) document.getElementById("type").value = type;
+
+  try {
+    S.loadPrograms().then(function (rows) {
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var p = rows[i];
+        if (type && p.type !== type) continue;
+        if (q) {
+          var hay = ((p.title || "") + " " + (p.city || "") + " " + (p.country || "")).toLowerCase();
+          if (hay.indexOf(q.toLowerCase()) < 0) continue;
+        }
+        out.push(p);
+      }
+      if (!out.length) {
+        msg.className = "note";
+        msg.innerHTML = "مفيش برامج مطابقة. جرّب نوع تاني أو امسح البحث.";
+        return;
+      }
+      msg.style.display = "none";
+      var html = "";
+      for (var j = 0; j < out.length; j++) {
+        var x = out[j];
+        html += '<a class="card" href="program.html?id=' + encodeURIComponent(x.id) + '">'
+          + '<div class="body"><h3>' + S.esc(x.title) + '</h3>'
+          + '<p>' + S.esc(x.city || "") + (x.days ? " · " + S.esc(x.days) + " يوم" : "") + '</p>'
+          + '<p style="margin-top:6px;color:#0E6B63;font-weight:800">اطلب عرض سعر</p></div></a>';
+      }
+      box.innerHTML = html;
+    }).catch(function (e) {
+      msg.className = "err";
+      msg.innerHTML = "مش قادرين نحمّل البرامج دلوقتي: " + S.esc(e && e.message);
+    });
+  } catch (e) {
+    msg.className = "err";
+    msg.innerHTML = "مش قادرين نحمّل البرامج دلوقتي.";
+  }
+});
+</script>
+</body>
+</html>

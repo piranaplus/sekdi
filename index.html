@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سيكدي — سياحة بشركات مرخّصة</title>
+<meta name="description" content="سيكدي: منصة تجمع برامج شركات السياحة المرخّصة في مكان واحد. تختار البرنامج وتحجز مع الشركة مباشرة.">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="index.html">
+      <span class="mk">SEKDI</span>
+      <span class="nm">سيكدي</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="programs.html">البرامج</a>
+      <a href="login.html">دخول</a>
+      <a class="cta" href="company.html">سجّل شركتك</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kick">شركات سياحة مرخّصة بس</span>
+    <h1>رحلتك الجاية تبدأ من <em>شركة مرخّصة</em></h1>
+    <p>برامج من شركات مرخّصة. تختار، تبعت طلب، والدفع مع الشركة مباشرة.</p>
+    <form class="search" action="programs.html" method="get">
+      <div class="f">
+        <label for="q">الوجهة أو اسم البرنامج</label>
+        <input id="q" name="q" type="search" placeholder="مثال: أسوان، إسطنبول، نايل كروز">
+      </div>
+      <div class="f">
+        <label for="type">نوع الرحلة</label>
+        <select id="type" name="type">
+          <option value="">كل الأنواع</option>
+          <option value="internal">سياحة داخلية</option>
+          <option value="outbound">سياحة خارجية</option>
+          <option value="nile">نايل كروز</option>
+          <option value="cruise">سيكروز</option>
+          <option value="flight">تذاكر طيران</option>
+          <option value="hotel">فنادق</option>
+        </select>
+      </div>
+      <div class="f" style="flex:0 0 auto;align-self:flex-end">
+        <button class="btn gold wide" type="submit">ابحث</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>إيه اللي على سيكدي</h2>
+    <p class="sub">كل حاجة في مكان واحد، وكل شركة بترفع ورقها قبل ما تنشر أي برنامج.</p>
+    <div class="grid">
+      <a class="tile" href="programs.html?type=internal"><b>رحلات داخلية</b><span>الأقصر وأسوان والساحل وسيناء</span></a>
+      <a class="tile" href="programs.html?type=outbound"><b>رحلات خارجية</b><span>تركيا وأوروبا وآسيا</span></a>
+      <a class="tile" href="programs.html?type=nile"><b>نايل كروز</b><span>كروز النيل بين الأقصر وأسوان</span></a>
+      <a class="tile" href="programs.html?type=flight"><b>طيران وفنادق</b><span>تذاكر وحجوزات فنادق</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2>آخر البرامج</h2>
+    <p class="sub">البرامج بتيجي من الشركات المعتمدة على المنصة.</p>
+    <div id="listMsg" class="note">البرامج بتتحمّل… لو ما ظهرتش، اضغط <a href="programs.html">كل البرامج</a>.</div>
+    <div id="list" class="grid"></div>
+  </div>
+</section>
+
+<section class="sec trust">
+  <div class="wrap in">
+    <span><b>شركات مرخّصة</b> · بترفع السجل التجاري والترخيص</span>
+    <span><b>الدفع</b> · للشركة مباشرة</span>
+    <span><b>السعر</b> · الشركة بتحدده بعد ما تكلمك</span>
+    <span><b>الحجز</b> · جوه المنصة</span>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap row">
+    <div>سيكدي SEKDI — منصة بتجمع برامج شركات السياحة المرخّصة في مكان واحد.</div>
+    <div><a href="programs.html">البرامج</a> · <a href="login.html">دخول</a> · <a href="company.html">سجّل شركتك</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=1" defer></script>
+<script defer>
+/* تحسين بس: لو الجافاسكريبت مش شغال، الصفحة كلها ظاهرة فوق عادي. */
+document.addEventListener("DOMContentLoaded", function () {
+  var S = window.SEKDI;
+  var msg = document.getElementById("listMsg");
+  var box = document.getElementById("list");
+  if (!S || !box) return;
+  try {
+    S.loadPrograms().then(function (rows) {
+      if (!rows.length) { if (msg) { msg.innerHTML = "مفيش برامج منشورة لسه. أول ما شركة تنشر برنامج هتلاقيه هنا."; } return; }
+      if (msg) msg.style.display = "none";
+      var html = "";
+      for (var i = 0; i < rows.length && i < 6; i++) {
+        var p = rows[i];
+        html += '<a class="card" href="program.html?id=' + encodeURIComponent(p.id) + '">'
+          + '<div class="body"><h3>' + S.esc(p.title) + '</h3>'
+          + '<p>' + S.esc(p.city || "") + (p.days ? " · " + S.esc(p.days) + " يوم" : "") + '</p>'
+          + '<p style="margin-top:6px;color:#0E6B63;font-weight:800">اطلب عرض سعر</p></div></a>';
+      }
+      box.innerHTML = html;
+    }).catch(function (e) {
+      if (msg) { msg.className = "err"; msg.innerHTML = "مش قادرين نحمّل البرامج دلوقتي: " + S.esc(e && e.message); }
+    });
+  } catch (e) {
+    if (msg) { msg.className = "err"; msg.innerHTML = "مش قادرين نحمّل البرامج دلوقتي."; }
+  }
+});
+</script>
+</body>
+</html>
