@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<g>
+  <rect x="80" y="80" width="740" height="740" rx="210" fill="#0B1F24"/>
+  <text x="450" y="585" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="900"
+        font-size="300" fill="#F6EFE3">وجه</text>
+  <circle cx="650" cy="250" r="30" fill="#D9A94A"/>
+</g></svg>

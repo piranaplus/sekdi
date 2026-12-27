@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%}
+  body{display:flex;align-items:center;justify-content:center;font-family:Tajawal,system-ui,sans-serif}
+  .lock{display:flex;align-items:center;gap:28px}
+  .name{font-size:64px;font-weight:800;line-height:1}
+  .latin{font-size:17px;letter-spacing:.42em;font-weight:500;margin-top:10px}
+  svg{display:block}
+  body.light{background:#F7F5EF;color:#0B1F24}
+  body.dark{background:#0B1F24;color:#F7F5EF}
+</style></head>
+<body>
+<div class="lock">
+  <div id="mark"></div>
+  <div><div class="name">وِجهة</div><div class="latin">WEGHA</div></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const d = q.get('d') || 'a';
+document.body.className = q.get('bg') === 'dark' ? 'dark' : 'light';
+const gold = '#C9A24B', teal = '#2E8B84', ink = '#0B1F24', cream = '#F7F5EF';
+const S = (inner) => `<svg width="120" height="120" viewBox="0 0 64 64">${inner}</svg>`;
+const marks = {
+  a: `<rect width="64" height="64" rx="16" fill="${ink}"/>
+      <circle cx="32" cy="32" r="19" fill="none" stroke="${gold}" stroke-width="2.2" opacity=".5"/>
+      <polygon points="43,21 34.8,34.8 21,43 29.2,29.2" fill="${gold}"/>
+      <polygon points="43,21 29.2,29.2 32,32" fill="${cream}" opacity=".18"/>
+      <circle cx="32" cy="32" r="2.2" fill="${teal}"/>`,
+  b: `<rect width="64" height="64" rx="16" fill="${ink}"/>
+      <path d="M18 48V30a14 14 0 0 1 28 0v18" fill="none" stroke="${gold}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M26 48V31a6 6 0 0 1 12 0v17" fill="none" stroke="${teal}" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      <circle cx="32" cy="27" r="2.4" fill="${cream}"/>
+      <path d="M14 48h36" stroke="${gold}" stroke-width="2.6" stroke-linecap="round"/>`,
+  c: `<rect width="64" height="64" rx="16" fill="${ink}"/>
+      <circle cx="27" cy="22" r="6" fill="${gold}"/>
+      <path d="M11 45c6-9 12-13 19-13s13 4 19 13" fill="none" stroke="${gold}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M13 51.5c6-3 11-3 19 0s13 3 19 0" fill="none" stroke="${teal}" stroke-width="2.4" stroke-linecap="round"/>`
+};
+document.getElementById('mark').innerHTML = S(marks[d]);
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>ping v2</title>
+<style>html,body{margin:0;background:#fff;color:#000}
+body{font-family:Arial,Helvetica,sans-serif;text-align:center;padding:10vh 14px 0}
+.big{font-size:40px;font-weight:900;line-height:1.2}
+.ok{margin-top:14px;font-size:22px;font-weight:900;color:#0a7a3f}
+.bad{margin-top:14px;font-size:22px;font-weight:900;color:#b3261e}
+.small{margin-top:12px;font-size:14px;color:#222;line-height:1.8;word-break:break-word}
+.tag{margin-top:10px;font-size:11px;color:#777;direction:ltr;word-break:break-all}</style>
+</head>
+<body>
+<div class="big">شغال</div>
+<div class="small">ping v2 — سيكدي</div>
+<div id="js">…</div>
+<div id="feat" class="small"></div>
+<div id="ua" class="tag"></div>
+<div class="tag">ping-v2-2026-12-27T20:00Z</div>
+<script>
+(function () {
+  var js = document.getElementById("js");
+  try { js.innerHTML = '<span class="ok">JS شغال</span>'; }
+  catch (e) { try { js.innerHTML = '<span class="bad">JS وقع</span>'; } catch (e2) {} }
+  try {
+    var f = [];
+    f.push("fetch:" + (typeof fetch));
+    f.push("Promise:" + (typeof Promise));
+    f.push("Abort:" + (typeof AbortController));
+    f.push("SW:" + (("serviceWorker" in navigator) ? "yes" : "no"));
+    document.getElementById("feat").innerHTML = f.join(" · ");
+  } catch (e) {}
+  try { document.getElementById("ua").textContent = navigator.userAgent; } catch (e) {}
+})();
+</script>
+</body>
+</html>

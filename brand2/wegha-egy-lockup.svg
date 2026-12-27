@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="960" viewBox="0 0 1800 960"><g>
+  <circle cx="900" cy="112.0" r="128.8" fill="#D9A94A"/><rect x="916.56" y="33.79999999999998" width="14.72" height="285.2" fill="#0B1F24"/><path d="M 931.28 38.39999999999998 C 844.8 139.6 762.0 240.8 702.2 314.4 L 931.28 314.4 Z" fill="#0B1F24"/><path d="M 624.0 314.4 C 752.8 447.8 1047.2 447.8 1176.0 314.4 C 1038.0 349.36 762.0 349.36 624.0 314.4 Z" fill="#0B1F24"/><rect x="912.88" y="29.19999999999999" width="20.240000000000002" height="174.8" fill="#0B1F24"/><rect x="596.4" y="452.4" width="607.2" height="11.96" rx="5.5200000000000005" fill="#0B1F24" opacity=".8"/><rect x="702.2" y="496.56" width="395.6" height="10.120000000000001" rx="4.6000000000000005" fill="#0B1F24" opacity=".4"/>
+  <text x="900" y="740" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700"
+        font-size="240" fill="#0B1F24">وِجهة</text>
+  <text x="900" y="895" text-anchor="middle" font-family="Liberation Sans" font-weight="bold"
+        font-size="64" letter-spacing="28" fill="#1B3B45">WEGHA</text>
+</g></svg>
