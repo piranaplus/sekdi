@@ -3,83 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحديث سيكدي — SEKDI update</title>
-<meta name="robots" content="noindex">
-<style>
-  :root { color-scheme: light; }
-  body { margin:0; background:#F7F1E3; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:#0B1F24; }
-  .card { max-width:520px; margin:44px auto; padding:24px; background:#fff; border:1px solid #E3D9C4; border-radius:18px; text-align:center; }
-  h1 { font-size:20px; margin:0 0 8px; color:#0B3D3B; }
-  p { font-size:14px; line-height:1.8; color:#556; margin:0 0 16px; }
-  button { background:#0B3D3B; color:#fff; border:0; border-radius:12px; padding:14px 26px; font-size:16px; font-weight:700; width:100%; }
-  button:disabled { opacity:.6; }
-  .log { margin-top:16px; font-size:12px; color:#889; text-align:right; line-height:1.9; }
-  .ok { color:#1c7c54; font-weight:700; }
-  a { color:#0B3D3B; }
-</style>
+<title>سيكدي اتنقل</title>
+<meta http-equiv="refresh" content="0;url=https://piranaplus.github.io/sekdi-eg/">
+<link rel="canonical" href="https://piranaplus.github.io/sekdi-eg/">
+<style>body{margin:0;background:#0B1F24;color:#F7F1E3;font-family:system-ui,Arial,sans-serif;text-align:center;padding:40px 22px}h1{font-size:21px;line-height:1.5;margin:0 0 10px}p{color:#C9D3D6;font-size:15px;line-height:1.8;margin:0 0 20px}a{display:inline-block;background:#D9A441;color:#0B1F24;text-decoration:none;border-radius:12px;padding:14px 26px;font-weight:900;font-size:17px}</style>
 </head>
 <body>
-<div class="card">
-  <h1>حدّث الأبلكيشن</h1>
-  <p>لو الصفحة بتفتح فاضية أو الأزرار مش شغالة، النسخة القديمة متخزّنة على الموبايل. دوس الزرار وهنمسحها ونفتح آخر نسخة.</p>
-  <button id="go">حدّث الأبلكيشن</button>
-  <div class="log" id="log"></div>
-  <p style="margin-top:18px;font-size:13px">لو الزرار مش بيشتغل معاك، افتح النسخة الجديدة على دومين تاني — مفيش عليها أي كاش قديم:</p>
-  <p style="margin-top:8px"><a href="https://sekdi-app.surge.sh/" style="display:inline-block;background:#D9A441;color:#0B1F24;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 20px">افتح sekdi-app.surge.sh</a></p>
-  <p style="margin-top:14px;font-size:12px;color:#98a">نسخة الصفحة: v183</p>
-  <p style="margin-top:6px"><a href="/">أو افتح الموقع من غير تحديث</a></p>
-</div>
-<script>
-(function () {
-  var log = document.getElementById('log');
-  var btn = document.getElementById('go');
-  function say(t, ok) { log.innerHTML += '<div class="' + (ok ? 'ok' : '') + '">' + t + '</div>'; }
-
-  function clearCaches() {
-    if (!window.caches || !caches.keys) { say('المتصفح مش بيدعم الكاش — تمام'); return Promise.resolve(); }
-    return caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) { return caches.delete(k); })).then(function () {
-        say(keys.length ? ('اتمسح ' + keys.length + ' كاش قديم') : 'مفيش كاش متخزّن', true);
-      });
-    });
-  }
-  function unregisterSW() {
-    if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) { say('مفيش service worker — تمام'); return Promise.resolve(); }
-    return navigator.serviceWorker.getRegistrations().then(function (rs) {
-      return Promise.all(rs.map(function (r) { return r.unregister(); })).then(function () {
-        say(rs.length ? ('اتشال ' + rs.length + ' service worker') : 'مفيش service worker مسجل', true);
-      });
-    });
-  }
-  function clearLocalFlags() {
-    try {
-      Object.keys(localStorage || {}).forEach(function (k) {
-        if (/^(sekdi\.(rl|ver|cache)|workbox|sw-)/i.test(k)) localStorage.removeItem(k);
-      });
-      sessionStorage.clear();
-      say('اتمسحت بيانات الكاش (حسابك زي ما هو)', true);
-    } catch (e) { say('تعذّر مسح بعض البيانات — كمّل عادي'); }
-  }
-
-  function run() {
-    btn.disabled = true;
-    btn.textContent = 'بنحدّث…';
-    log.innerHTML = '';
-    Promise.resolve()
-      .then(unregisterSW)
-      .then(clearCaches)
-      .then(function () { clearLocalFlags(); })
-      .then(function () {
-        say('تمام — بنفتح آخر نسخة', true);
-        setTimeout(function () { location.replace('/?r=' + Date.now()); }, 600);
-      })
-      .catch(function () {
-        say('حصلت مشكلة صغيرة — بنفتح الموقع برضه');
-        setTimeout(function () { location.replace('/?r=' + Date.now()); }, 600);
-      });
-  }
-  btn.addEventListener('click', run);
-})();
-</script>
+<h1>سيكدي اتنقل لعنوان جديد</h1>
+<p>النسخة القديمة اتقفلت، بتحوّلك على النسخة الجديدة.</p>
+<a href="https://piranaplus.github.io/sekdi-eg/">افتح سيكدي</a>
+<script>try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++){rs[i].unregister();}});if(window.caches&&caches.keys){caches.keys().then(function(ks){for(var j=0;j<ks.length;j++){caches.delete(ks[j]);}});}}}catch(e){}</script>
 </body>
 </html>

@@ -3,108 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<title>سيكدي — SEKDI</title>
-<style>
-html,body{margin:0;background:#F7F1E3;color:#0B1F24}
-#boot{max-width:520px;margin:30px auto;padding:18px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-#boot .mark{display:inline-block;background:#0B1F24;color:#F7F1E3;border-radius:14px;padding:10px 16px;font-weight:900;font-size:18px;letter-spacing:.5px}
-#boot .name{font-weight:900;font-size:22px;color:#0B3D3B;margin-top:12px}
-#boot .msg{font-size:14px;color:#556;margin-top:10px}
-#boot .bar{width:180px;height:6px;margin:14px auto;border-radius:99px;background:#EFE7D6;overflow:hidden}
-#boot .bar i{display:block;width:65%;height:6px;background:#0B3D3B;border-radius:99px}
-#boot .hint{margin-top:14px;font-size:13px;color:#8A979C}
-#boot .hint a{color:#0B3D3B;font-weight:800}
-#boot .btn{display:inline-block;margin-top:16px;background:#0B3D3B;color:#fff;border:0;border-radius:12px;padding:14px 26px;font-size:16px;font-weight:800;font-family:inherit;text-decoration:none;cursor:pointer}
-#boot .err{margin-top:10px;font-size:11px;color:#98a;word-break:break-all;direction:ltr}
-</style>
-<script>
-/* الحراسة أول حاجة في الصفحة، قبل أي سكربت تاني: لو الباندل اتأخر أو فشل،
-   الصفحة ما تفضلش فاضية أبدًا. ES5 خالص، ومش بتعتمد على أي ملف خارجي. */
-(function () {
-  var START = new Date().getTime();
-  var CARD_SHOWN = false;
-  var LOADER = document.getElementById("boot") ? document.getElementById("boot").innerHTML : "";
-
-  function boot() { return document.getElementById("boot"); }
-  function app() { return document.getElementById("app"); }
-
-  function appReady() {
-    var a = app();
-    return !!(a && (a.getAttribute("data-ready") === "1" || a.children.length > 0));
-  }
-
-  function hideBoot() {
-    var b = boot();
-    if (b) { try { b.style.display = "none"; } catch (e) {} }
-  }
-
-  function card(reason) {
-    if (CARD_SHOWN) return;
-    var b = boot();
-    if (!b) return;
-    CARD_SHOWN = true;
-    try { b.style.display = "block"; } catch (e) {}
-    b.innerHTML = '<div class="mark">SEKDI</div>'
-      + '<div class="name">الصفحة ما فتحتش</div>'
-      + '<div class="msg">النت بطيء أو اتقطع في النص. دوس «حاول تاني».</div>'
-      + '<a class="btn" href="" onclick="location.replace(location.pathname+\'?r=\'+Date.now()+(location.hash||\'\'));return false">حاول تاني</a>'
-      + '<div class="hint"><a href="diag.html">افتح الفحص</a></div>'
-      + '<div class="err">' + (reason || "") + '</div>';
-  }
-
-  function tick() {
-    if (appReady()) { hideBoot(); return; }
-    var t = new Date().getTime() - START;
-    if (t > 6000) card("timeout " + t + "ms");
-  }
-
-  var iv = setInterval(tick, 200);
-  setTimeout(tick, 6000);
-  setTimeout(function () { try { clearInterval(iv); } catch (e) {} }, 60000);
-
-  /* الباندل بيقول لنا إمتى حمّل، وإمتى فشل */
-  window.__sekdiBundle = {
-    onload: function (ms) {
-      setTimeout(function () {
-        if (!appReady()) card("bundle loaded in " + ms + "ms but nothing rendered");
-      }, 3000);
-    },
-    onerror: function (url) { card("bundle failed: " + url); }
-  };
-})();
-</script>
+<title>سيكدي اتنقل</title>
+<meta http-equiv="refresh" content="0;url=https://piranaplus.github.io/sekdi-eg/">
+<link rel="canonical" href="https://piranaplus.github.io/sekdi-eg/">
+<style>body{margin:0;background:#0B1F24;color:#F7F1E3;font-family:system-ui,Arial,sans-serif;text-align:center;padding:40px 22px}h1{font-size:21px;line-height:1.5;margin:0 0 10px}p{color:#C9D3D6;font-size:15px;line-height:1.8;margin:0 0 20px}a{display:inline-block;background:#D9A441;color:#0B1F24;text-decoration:none;border-radius:12px;padding:14px 26px;font-weight:900;font-size:17px}</style>
 </head>
 <body>
-<div id="boot">
-  <div class="mark">SEKDI</div>
-  <div class="name">سيكدي</div>
-  <div class="msg">بيتحمّل… ثواني</div>
-  <div class="bar"><i></i></div>
-  <div class="hint">لو وقفت كده أكتر من ٦ ثواني: <a href="diag.html">افتح الفحص</a></div>
-</div>
-<header id="topbar"></header>
-<main id="app" role="main"></main>
-<nav id="tabbar" aria-label="navigation"></nav>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="modal-root"></div>
-<script>
-/* مفيش أي وسم سكربت ثابت للباندل: بيتحمّل وقت التشغيل بلينك فريد،
-   عشان أي نسخة متخزنة قديمة ما تتستخدمش، وعشان البارسنج ما يتوقفش على شبكة بطيئة. */
-(function () {
-  var t0 = new Date().getTime();
-  var s = document.createElement("script");
-  s.src = "assets/dist/all.js?v=193&r=" + t0;
-  s.async = false;
-  s.onload = function () {
-    var ms = new Date().getTime() - t0;
-    try { if (window.__sekdiBundle) window.__sekdiBundle.onload(ms); } catch (e) {}
-  };
-  s.onerror = function () {
-    try { if (window.__sekdiBundle) window.__sekdiBundle.onerror(s.src); } catch (e) {}
-  };
-  document.body.appendChild(s);
-})();
-</script>
+<h1>سيكدي اتنقل لعنوان جديد</h1>
+<p>النسخة القديمة اتقفلت، بتحوّلك على النسخة الجديدة.</p>
+<a href="https://piranaplus.github.io/sekdi-eg/">افتح سيكدي</a>
+<script>try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++){rs[i].unregister();}});if(window.caches&&caches.keys){caches.keys().then(function(ks){for(var j=0;j<ks.length;j++){caches.delete(ks[j]);}});}}}catch(e){}</script>
 </body>
 </html>

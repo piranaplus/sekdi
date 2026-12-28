@@ -3,105 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<title>فحص الأخطاء — سيكدي</title>
-<style>
-html,body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}
-#panel{position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;border-bottom:3px solid #0B3D3B;padding:14px;direction:rtl}
-#panel h1{font-size:20px;margin:0 0 10px;color:#0B3D3B}
-.row{font-size:15px;line-height:1.9;margin:4px 0;word-break:break-word}
-.big{font-size:19px;font-weight:900}
-.ok{color:#0a7a3f}
-.bad{color:#b3261e}
-.mono{font-family:monospace;font-size:13px;background:#f4f4f4;border-radius:8px;padding:8px;margin-top:6px;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;max-height:46vh;overflow:auto}
-#spacer{height:52vh}
-</style>
+<title>سيكدي اتنقل</title>
+<meta http-equiv="refresh" content="0;url=https://piranaplus.github.io/sekdi-eg/">
+<link rel="canonical" href="https://piranaplus.github.io/sekdi-eg/">
+<style>body{margin:0;background:#0B1F24;color:#F7F1E3;font-family:system-ui,Arial,sans-serif;text-align:center;padding:40px 22px}h1{font-size:21px;line-height:1.5;margin:0 0 10px}p{color:#C9D3D6;font-size:15px;line-height:1.8;margin:0 0 20px}a{display:inline-block;background:#D9A441;color:#0B1F24;text-decoration:none;border-radius:12px;padding:14px 26px;font-weight:900;font-size:17px}</style>
 </head>
 <body>
-<div id="panel">
-  <h1>فحص الأخطاء — سيكدي</h1>
-  <div class="row">البناء: <b id="build">—</b></div>
-  <div class="row">الباندل: <b id="ran" class="big">…</b></div>
-  <div class="row">التشغيل: <b id="boot">…</b></div>
-  <div class="row">الصفحة: <b id="appstate">…</b></div>
-  <div class="row">الأخطاء: <b id="count">…</b></div>
-  <div class="mono" id="errs"></div>
-</div>
-<div id="spacer"></div>
-<header id="topbar"></header>
-<main id="app" role="main"></main>
-<nav id="tabbar"></nav>
-<div id="toast"></div>
-<div id="modal-root"></div>
-<script>
-/* صفحة تشخيص مستقلة: ES5 خالص، مفيش أي اعتماد على الأبلكيشن ولا على أي مكتبة */
-(function () {
-  var errs = [];
-  var started = new Date().getTime();
-  function el(id) { return document.getElementById(id); }
-  function push(kind, name, msg, stack) {
-    errs.push({ kind: kind, name: name || "", msg: msg || "", stack: stack || "" });
-    render();
-  }
-  function firstLine(s) {
-    if (!s) return "";
-    var t = String(s).split("\n");
-    for (var i = 0; i < t.length; i++) {
-      var line = t[i].replace(/^\s+|\s+$/g, "");
-      if (line && line.indexOf("Error") < 0 && line.indexOf("@") < 0) return line.slice(0, 200);
-      if (line && line.indexOf("@") >= 0) return line.slice(0, 200);
-    }
-    return String(s).slice(0, 200);
-  }
-  function render() {
-    try {
-      var box = el("errs");
-      if (!box) return;
-      var out = [];
-      for (var i = 0; i < errs.length; i++) {
-        var e = errs[i];
-        out.push("#" + (i + 1) + " [" + e.kind + "] " + e.name + ": " + e.msg + "\n  " + firstLine(e.stack));
-      }
-      box.textContent = out.length ? out.join("\n\n") : "مفيش أخطاء متسجلة لحد دلوقتي.";
-      el("count").innerHTML = out.length ? ('<span class="bad">' + out.length + "</span>") : '<span class="ok">0</span>';
-    } catch (x) {}
-  }
-
-  window.onerror = function (msg, src, line, col, err) {
-    push("onerror", err && err.name, msg, (err && err.stack) || (src + ":" + line + ":" + col));
-    return false;
-  };
-  window.addEventListener("unhandledrejection", function (ev) {
-    var r = ev && ev.reason;
-    push("promise", r && r.name, (r && r.message) || String(r), (r && r.stack) || "");
-  });
-
-  function check() {
-    var t = new Date().getTime() - started;
-    var b = "—";
-    try { b = (window.SEKDI_BUILD && window.SEKDI_BUILD.v) || "—"; } catch (e) {}
-    el("build").textContent = b + "  (" + t + "ms)";
-    var ran = false;
-    try { ran = (typeof window.SEKDI_BUILD !== "undefined"); } catch (e) {}
-    var ranEl = el("ran");
-    if (ran) { ranEl.innerHTML = '<span class="ok">اشتغل — الكود وصل لآخره</span>'; }
-    else if (errs.length) { ranEl.innerHTML = '<span class="bad">وقف — فيه خطأ تحت</span>'; }
-    else { ranEl.innerHTML = '<span class="bad">ما وصلش — الملف ما اتحمّلش</span>'; }
-    var booted = false;
-    try { booted = (window.__sekdiBoot === 1); } catch (e) {}
-    el("boot").innerHTML = booted ? '<span class="ok">وصل لمرحلة الرسم</span>' : '<span class="bad">ما وصلش للرسم</span>';
-    var a = document.getElementById("app");
-    var len = a ? a.innerHTML.length : -1;
-    var ready = a ? a.getAttribute("data-ready") : null;
-    el("appstate").textContent = "طول المحتوى " + len + " · data-ready=" + ready + " · نص: " + ((a && a.innerText) ? a.innerText.replace(/\s+/g, " ").slice(0, 60) : "(فاضي)");
-    render();
-  }
-  setTimeout(check, 1500);
-  setTimeout(check, 4000);
-  setTimeout(check, 8000);
-})();
-</script>
-<script src="assets/polyfills.js?v=192" onerror="window.onerror('polyfills.js failed to load','polyfills.js',0,0,null)"></script>
-<script src="assets/dist/all.js?v=192" onerror="window.onerror('all.js failed to load','all.js',0,0,null)"></script>
+<h1>سيكدي اتنقل لعنوان جديد</h1>
+<p>النسخة القديمة اتقفلت، بتحوّلك على النسخة الجديدة.</p>
+<a href="https://piranaplus.github.io/sekdi-eg/">افتح سيكدي</a>
+<script>try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++){rs[i].unregister();}});if(window.caches&&caches.keys){caches.keys().then(function(ks){for(var j=0;j<ks.length;j++){caches.delete(ks[j]);}});}}}catch(e){}</script>
 </body>
 </html>
